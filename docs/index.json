@@ -1,0 +1,340 @@
+{
+  "format": 1,
+  "title": {
+    "en": "TopMindSpace DSH plugins",
+    "zh": "TopMindSpace DSH 插件索引"
+  },
+  "description": {
+    "en": "Installable plugins for DeepSeek Harness maintained by TopMindSpace.",
+    "zh": "TopMindSpace 维护的 DeepSeek Harness 可安装插件。"
+  },
+  "metadata": {
+    "categories": {
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率"
+        }
+      }
+    },
+    "labels": {
+      "kanban": {
+        "title": {
+          "en": "Kanban",
+          "zh": "看板"
+        }
+      },
+      "ai": {
+        "title": {
+          "en": "AI",
+          "zh": "AI"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-super-kanban",
+      "title": {
+        "en": "Super Kanban",
+        "zh": "Super Kanban 任务看板"
+      },
+      "description": {
+        "en": "AI task board for DSH: turn sessions into tasks, track progress, and review deliverables.",
+        "zh": "DSH AI 任务看板：从会话提取任务，跟踪进度和验收。"
+      },
+      "icon": "./icon.svg",
+      "author": "topmindspace",
+      "homepage": "https://github.com/topmindspace/dsh-super-kanban#readme",
+      "repository": {
+        "url": "https://github.com/topmindspace/dsh-super-kanban"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "kanban",
+          "task-tracking",
+          "project-management",
+          "ai-agent",
+          "session",
+          "productivity"
+        ],
+        "labels": [
+          "kanban",
+          "ai"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.11.1",
+          "publishTimestamp": 1795669731,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "9c47d41cb0108cb946909e5e7926b5aad33b2889"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.11.0",
+          "publishTimestamp": 1795664475,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "9f09d8495293aa118b40b2153ccbd7335148c752"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.8",
+          "publishTimestamp": 1795519464,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "7dc2dc131071a2b94d6a20dff4fe4cbf544ad806"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.7",
+          "publishTimestamp": 1795420346,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "010f139f5e9b5afab23fd86693ca3fa4c2ef1579"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.6",
+          "publishTimestamp": 1795413220,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "4dce479b0c4241d76827c03bb11714d30b63dd20"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.5",
+          "publishTimestamp": 1794902624,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "d3682a950763652f209c306bd9b6279cd5445275"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.4",
+          "publishTimestamp": 1794882012,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "ce462e045e4eef6f38488d2b37e57a858e3066ea"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.3",
+          "publishTimestamp": 1794880816,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "826e7c15eca309b3ef04c808fad5a36ad7ab25c0"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.2",
+          "publishTimestamp": 1794735790,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "33e867c9f2d92bc3ab3f3d2d12be1966eec6cb66"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.1",
+          "publishTimestamp": 1794566534,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "5fa5247dd01ab39186c54469d0b45e9d8262256f"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.10.0",
+          "publishTimestamp": 1794532015,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "b7391c8dd443cd7b8529d58b2f66bcf4fbac9deb"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.9.0",
+          "publishTimestamp": 1794466034,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "8006dcae9b0819cea55315dd89333f0a469360bc"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.8.0",
+          "publishTimestamp": 1794403548,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "afc461b5e1a92902562fdb6f63b2034f68b3751d"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.7.0",
+          "publishTimestamp": 1794391000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "bcd17842a1fe88fca501bd0ef8797c85f1678306"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.6.1",
+          "publishTimestamp": 1794313780,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "50d36a025f0f0974d9a1be230f7adfc78f31abf4"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.6.0",
+          "publishTimestamp": 1794290258,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "5ff0a97b78fed190c6422e1d036b538315bca56e"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.5.2",
+          "publishTimestamp": 1794130733,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "e8edaaba02b8844900671e544d238fcc4734be56"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.5.1",
+          "publishTimestamp": 1794126615,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "5832f769c34a4b58a37af5d4e31765e1f48af302"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1794120087,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "9c4e9cb3ae8c4945d3971991b25832d5aec48523"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.4.1",
+          "publishTimestamp": 1793852410,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "45853f3a7ea93c9103e3a34762f0cb0a9afd14fa"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1793847649,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "1ee2c00f44bd0d531b9700b8672d8ffe0c392ead"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1793844496,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/topmindspace/dsh-super-kanban",
+            "commit": "6414e6ae5b7e6cb075429f347fd0a4e8fd014e2d"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

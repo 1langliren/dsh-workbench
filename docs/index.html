@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Super Kanban · DSH 智能任务看板</title>
+    <meta name="description" content="Super Kanban — 面向 DeepSeek Harness 的 AI 任务看板插件：从会话自动研判任务目标、进度、完成情况与问题，支持 AI 模型可选、一键继续任务、全局 / 右侧 / 悬浮三种看板形态和快聊。" />
+    <link rel="alternate" hreflang="en" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/README.en.md" />
+    <style>
+      :root { color-scheme: light dark; --bg: #f9fafb; --fg: #151517; --muted: #61666b; --line: #e5e7eb; --card: #ffffff; --accent: #151517; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #151517; --fg: #f9fafb; --muted: #a1a6ad; --line: #2a2b2e; --card: #1c1d20; --accent: #f9fafb; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      main { max-width: 780px; margin: 0 auto; padding: 64px 24px 88px; }
+      header { margin-bottom: 40px; }
+      .skip-link { position: absolute; left: -9999px; top: 12px; z-index: 10; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font-size: 13px; font-weight: 600; }
+      .skip-link:focus { left: 16px; outline: 2px solid var(--accent); outline-offset: 2px; }
+      .kicker { font-size: 12px; letter-spacing: .12em; color: var(--muted); margin: 0 0 12px; }
+      h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 600; text-wrap: balance; }
+      p.lede { font-size: 16px; color: var(--muted); margin: 0; max-width: 40em; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+      a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
+      a.button { display: inline-block; padding: 9px 16px; border-radius: 10px; text-decoration: none; font-size: 14px; border: 1px solid var(--line); color: var(--fg); background: var(--card); transition: background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+      a.button:hover { border-color: var(--muted); }
+      a.button:focus-visible { border-radius: 10px; }
+      a.primary { background: var(--accent); color: var(--bg); border-color: transparent; }
+      a.primary:hover { border-color: transparent; opacity: .88; }
+      section { border-top: 1px solid var(--line); padding: 26px 0; }
+      h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
+      ol, ul { margin: 0; padding-left: 20px; color: var(--fg); }
+      li { margin: 6px 0; }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+      .features li { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+      .features strong { display: block; font-weight: 600; margin-bottom: 2px; }
+      .features span { color: var(--muted); font-size: 13px; }
+      code { font: 12.5px/1.5 "SF Mono", Menlo, Consolas, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+      figure { margin: 0; }
+      img.shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+      figcaption { color: var(--muted); font-size: 12px; margin-top: 8px; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .links a { margin-right: 14px; }
+      footer { margin-top: 36px; color: var(--muted); font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+    <main id="main-content">
+      <header>
+        <p class="kicker">DEEPSEEK HARNESS · PLUGIN</p>
+        <h1>Super Kanban · 智能任务看板</h1>
+        <p class="lede">
+          在 DSH 里管理会自动更新的项目和任务。查看运行中的会话和待处理请求，排定任务日期，追溯并验收交付物。
+        </p>
+        <p class="muted" style="margin: 10px 0 0">
+          要求 DSH <code>&gt;= 0.2.1-rc.5 &lt; 0.3.0</code> · Node.js <code>&gt;= 22.19.0</code>（DSH 自带）· 零第三方依赖 · 无遥测
+        </p>
+        <div class="actions">
+          <a class="primary button" href="https://github.com/topmindspace/dsh-super-kanban">GitHub 仓库</a>
+          <a class="button" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/README.md">使用文档</a>
+          <a class="button" href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md">安装指南</a>
+          <a class="button" href="https://github.com/topmindspace/dsh-super-kanban/releases">版本与更新</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>功能</h2>
+        <ul class="features">
+          <li><strong>项目与归属</strong><span>自建项目可跨工作区收纳任务，记备注、设到期日。卡片和详情以「工作区 › 项目」显示归属。</span></li>
+          <li><strong>实时会话状态</strong><span>筛出运行中的任务。会话结束后，增量扫描可更新卡片和交付证据。</span></li>
+          <li><strong>快聊</strong><span>连续追问，或写提示词、解释、总结、润色、中英翻译。回答可放入会话输入框或存为任务，记录只留在当前窗口。</span></li>
+          <li><strong>看板内知情审批</strong><span>在全局、右侧、详情抽屉与悬浮看板直接查看完整命令、工作目录或方案正文并就地允许、拒绝或批准方案，也随时保留直达会话入口。</span></li>
+          <li><strong>AI 模型可选</strong><span>工具栏直接切换模型，研判、润色和快聊共用选择。不可用时扫描使用本地规则。</span></li>
+          <li><strong>带着上下文继续</strong><span>本地模板汇总验收条件、未完成事项和交付物，草稿由你检查和发送。</span></li>
+          <li><strong>全局、右侧与悬浮</strong><span>同一块看板的三种形态，同一时刻只显示一种。悬浮入口默认常驻会话界面，可拖动、可隐藏。</span></li>
+          <li><strong>项目时间线与日程</strong><span>自动聚合工作区项目。按日期回看任务变更和交付，跟进即将到期的事项。</span></li>
+          <li><strong>本地优先，无遥测</strong><span>看板数据保存在本机。可选 AI 请求由 DSH 配置的模型服务处理。</span></li>
+          <li><strong>交付可验收</strong><span>详情首屏显示验收条件和主交付物。产物菜单支持复制路径、预览和用默认应用打开。</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>安装（三种方式）</h2>
+        <ol>
+          <li><strong>插件市场（推荐）</strong>：DSH → 插件 → 发现（Discover）→ 添加索引源
+            <code>https://topmindspace.github.io/dsh-super-kanban/index.json</code> → 打开 <strong>Super Kanban</strong> 详情
+            → 在<strong>版本列表</strong>选择精确版本（如 <code>0.11.0</code>）→ 安装 → 启用 → <code>Cmd+R</code> 刷新。</li>
+          <li><strong>npm（可安装特定版本）</strong>：DSH → 插件 → 添加插件 → 输入
+            <code>dsh-super-kanban</code>（最新）或精确版本 <code>dsh-super-kanban@&lt;version&gt;</code>，例如
+            <code>dsh-super-kanban@0.11.0</code> → 安装 → 启用 → 刷新窗口。</li>
+          <li><strong>Git / 源码（可固定 tag）</strong>：克隆仓库 → <code>git checkout v&lt;version&gt;</code>（例如
+            <code>v0.11.0</code>）→ <code>./install.sh -y</code>（需 <code>bash</code> + <code>python3</code>）；不想用命令行可在 DSH 插件页添加仓库地址或选择本地目录。</li>
+        </ol>
+        <p class="muted">安装后可在 <strong>DSH 插件页</strong>查看版本，或按
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md#23-命令行查看实际安装版本">安装指南 2.3 节</a>
+          用命令查看实际运行版本；更新、固定版本、回滚、卸载见
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md">安装指南</a>。</p>
+      </section>
+
+      <section>
+        <h2>第一次使用</h2>
+        <ol>
+          <li>从左侧栏打开 <strong>任务看板</strong>。在会话里也可以点页头的看板图标，或点悬浮入口展开悬浮看板。</li>
+          <li>打开 <strong>设置</strong>确认扫描范围。启用 AI 时模型默认跟随 DSH。</li>
+          <li>点 <strong>扫描</strong>。按会话量需要几秒到几分钟，结束后悬停按钮或在「维护」查看结论。</li>
+          <li>在 <strong>顶栏实时审批条</strong> 或 <strong>待处理</strong> 直接查看命令与方案正文完成审批，或在任务详情查看验收条件和主交付物。</li>
+          <li>核对交付物后 <strong>确认验收</strong>。还需补做时，用 <strong>继续此任务</strong> 编辑并放入续做草稿，由你发送。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>界面预览</h2>
+        <figure>
+          <img class="shot" alt="Super Kanban 看板截图（虚构演示数据）" loading="lazy" width="1680" height="920"
+            src="https://raw.githubusercontent.com/topmindspace/dsh-super-kanban/main/docs/screenshots/board-light.png" />
+          <figcaption>看板：四列状态视图（截图来自完全虚构的演示数据，不含真实用户或工作区信息）。</figcaption>
+        </figure>
+        <figure style="margin-top: 14px">
+          <img class="shot" alt="Super Kanban 项目日程（虚构演示数据）" loading="lazy" width="1280" height="860"
+            src="./screenshots/project-schedule.png" />
+          <figcaption>项目日程按逾期、今天、未来 7 天和更晚分组。</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>常见问题</h2>
+        <ul>
+          <li><strong>数据存在哪？卸载会丢吗？</strong>看板数据只写本机 <code>~/.dsh/storages/super-kanban/</code>；卸载插件不会删除数据。</li>
+          <li><strong>AI 不生效？</strong>检查「AI 联网研判」和工具栏当前模型。模型与凭证在 DSH 设置 → 模型中配置，扫描结论会说明降级原因。</li>
+        </ul>
+      </section>
+
+      <section class="links">
+        <h2>市场索引与文档</h2>
+        <p>
+          <a href="./index.json">index.json</a> · format 1 ·
+          <span id="index-version">版本列表以 index.json 为准</span> · MIT
+        </p>
+        <p class="links">
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/README.md">README</a>
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/INSTALL.md">安装指南</a>
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/WORKFLOWS.md">日常使用</a>
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/docs/TROUBLESHOOTING.md">排障手册</a>
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/SECURITY.md">安全与隐私</a>
+          <a href="https://github.com/topmindspace/dsh-super-kanban/blob/main/CHANGELOG.md">更新日志</a>
+        </p>
+        <p class="muted">
+          本页与 <code>index.json</code> 由仓库 <code>docs/</code> 目录发布到 GitHub Pages；
+          页面版本号直接读取索引文件，不写死版本。
+        </p>
+      </section>
+
+      <footer>
+        Super Kanban 是社区第三方插件，非 DeepSeek 官方产品。只读本机 DSH 会话；
+        AI 请求经 DSH 发送给你在 DSH 中配置的模型服务商，看板自身无遥测。
+      </footer>
+    </main>
+    <script>
+      // Keep the displayed version in sync with docs/index.json (no hard-coded version).
+      fetch("./index.json")
+        .then(function (response) {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json();
+        })
+        .then(function (index) {
+          var plugin = (index.plugins || [])[0];
+          var version = plugin && plugin.versions && plugin.versions[0] && plugin.versions[0].version;
+          var target = document.getElementById("index-version");
+          if (version && target) target.textContent = "当前版本 " + version;
+        })
+        .catch(function () {
+          /* keep the static fallback above */
+        });
+    </script>
+  </body>
+</html>
